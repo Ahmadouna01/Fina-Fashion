@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fina Fashion — Mode & Accessoires haut de gamme au Sénégal. Habillement, sacs, chaussures et accessoires de classe." />
+  <title>Fina Fashion — Élégance & Prestige</title>
+
+  <!-- Google Fonts : Cormorant (display luxe) + Jost (corps clean) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --gold:        #C9A84C;
+      --gold-light:  #E8D08A;
+      --gold-dim:    rgba(201,168,76,0.15);
+      --gold-border: rgba(201,168,76,0.25);
+      --black:       #0A0A0A;
+      --black-soft:  #141414;
+      --black-card:  #1A1A1A;
+      --white:       #F5F0E8;
+      --white-dim:   rgba(245,240,232,0.6);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'Jost', sans-serif;
+      --transition:   0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; font-family: var(--font-body); border: none; background: none; }
+
+    /* ===== UTILITAIRES ===== */
+    .gold { color: var(--gold); }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== BARRE ANNONCE ===== */
+    .announce-bar {
+      background: var(--gold);
+      color: var(--black);
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px;
+      font-weight: 500;
+    }
+
+    /* ===== HEADER / NAV ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-border);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1;
+    }
+    .nav-logo .logo-main {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-style: italic;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .nav-logo .logo-sub {
+      font-size: 9px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      margin-top: -2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-icon-btn {
+      position: relative;
+      width: 42px; height: 42px;
+      border: 1px solid var(--gold-border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      color: var(--white-dim);
+      transition: all var(--transition);
+    }
+    .nav-icon-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .cart-count {
+      position: absolute;
+      top: -4px; right: -4px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 10px;
+      font-weight: 500;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: none;
+      align-items: center; justify-content: center;
+    }
+
+    /* Menu burger mobile */
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+    .burger span {
+      display: block;
+      width: 22px; height: 1px;
+      background: var(--gold);
+      transition: transform var(--transition);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--black);
+    }
+    /* Motif géométrique décoratif */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      right: -100px; top: 50%;
+      transform: translateY(-50%);
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-border);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      right: 20px; top: 50%;
+      transform: translateY(-50%);
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-border);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      animation: fadeUp 1s ease both;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--gold);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 7vw, 90px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--white-dim);
+      max-width: 420px;
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== BOUTONS ===== */
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      padding: 15px 36px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-radius: 2px;
+      transition: all var(--transition);
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      padding: 15px 36px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-radius: 2px;
+      transition: all var(--transition);
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    /* ===== SECTION GÉNÉRIQUE ===== */
+    section { padding: 96px 0; }
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--gold);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+    .section-sub {
+      font-size: 14px;
+      color: var(--white-dim);
+      max-width: 480px;
+    }
+    .section-header { margin-bottom: 56px; }
+
+    /* ===== CATÉGORIES ===== */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .cat-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--gold-border);
+      background: var(--black-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 28px 20px;
+      transition: all var(--transition);
+    }
+    .cat-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(10,10,10,0.9) 100%);
+      z-index: 1;
+    }
+    .cat-icon {
+      font-size: 52px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -65%);
+      opacity: 0.7;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .cat-card:hover .cat-icon {
+      transform: translate(-50%, -70%) scale(1.1);
+      opacity: 1;
+    }
+    .cat-info { position: relative; z-index: 2; text-align: center; }
+    .cat-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--white);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .cat-count {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .cat-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    /* ===== PRODUITS VEDETTES ===== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .product-card {
+      background: var(--black-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+    }
+    .product-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      background: #111;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+    .badge-new { background: var(--gold); color: var(--black); }
+    .badge-sale { background: #1a1a1a; border: 1px solid var(--gold-border); color: var(--gold); }
+    .product-actions {
+      position: absolute;
+      bottom: -50px;
+      left: 0; right: 0;
+      padding: 12px;
+      display: flex;
+      gap: 8px;
+      transition: bottom var(--transition);
+    }
+    .product-card:hover .product-actions { bottom: 0; }
+    .btn-add-cart {
+      flex: 1;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 10px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-radius: 2px;
+      transition: background var(--transition);
+    }
+    .btn-add-cart:hover { background: var(--gold-light); }
+    .product-body { padding: 16px; }
+    .product-cat {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .product-price {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gold);
+    }
+    .product-price-old {
+      font-size: 12px;
+      color: #555;
+      text-decoration: line-through;
+      margin-left: 8px;
+    }
+
+    /* ===== BANNIÈRE PROMO ===== */
+    .promo-banner {
+      background: var(--gold-dim);
+      border-top: 1px solid var(--gold-border);
+      border-bottom: 1px solid var(--gold-border);
+      padding: 72px 0;
+      text-align: center;
+    }
+    .promo-banner .section-title { margin-bottom: 8px; }
+    .promo-banner p { color: var(--white-dim); font-size: 15px; margin-bottom: 32px; }
+    .promo-timer {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .timer-block { text-align: center; }
+    .timer-num {
+      font-family: var(--font-display);
+      font-size: 40px;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .timer-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      margin-top: 4px;
+    }
+    .timer-sep {
+      font-family: var(--font-display);
+      font-size: 36px;
+      color: var(--gold-border);
+      line-height: 1;
+      margin-top: 4px;
+    }
+
+    /* ===== AVANTAGES ===== */
+    .advantages {
+      background: var(--black-soft);
+      padding: 64px 0;
+      border-top: 1px solid var(--gold-border);
+    }
+    .advantages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    .adv-item { text-align: center; }
+    .adv-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .adv-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .adv-text {
+      font-size: 13px;
+      color: var(--white-dim);
+      line-height: 1.6;
+    }
+
+    /* ===== NEWSLETTER ===== */
+    .newsletter {
+      text-align: center;
+      padding: 96px 0;
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      max-width: 480px;
+      margin: 32px auto 0;
+    }
+    .newsletter-form input {
+      flex: 1;
+      background: var(--black-card);
+      border: 1px solid var(--gold-border);
+      border-right: none;
+      color: var(--white);
+      padding: 14px 20px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      outline: none;
+      border-radius: 2px 0 0 2px;
+      transition: border-color var(--transition);
+    }
+    .newsletter-form input::placeholder { color: #444; }
+    .newsletter-form input:focus { border-color: var(--gold); }
+    .newsletter-form button {
+      background: var(--gold);
+      color: var(--black);
+      padding: 14px 28px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-radius: 0 2px 2px 0;
+      transition: background var(--transition);
+    }
+    .newsletter-form button:hover { background: var(--gold-light); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--black-soft);
+      border-top: 1px solid var(--gold-border);
+      padding: 64px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .footer-desc {
+      font-size: 13px;
+      color: var(--white-dim);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+    .social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold-border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      color: var(--white-dim);
+      transition: all var(--transition);
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-heading {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--white-dim);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid var(--gold-border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p {
+      font-size: 12px;
+      color: #444;
+    }
+    .footer-payments {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .payment-chip {
+      background: var(--black-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+
+    /* ===== PANIER SIDEBAR ===== */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-sidebar {
+      position: fixed;
+      right: -400px;
+      top: 0; bottom: 0;
+      width: 380px;
+      background: var(--black-soft);
+      border-left: 1px solid var(--gold-border);
+      z-index: 300;
+      transition: right var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-sidebar.open { right: 0; }
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px;
+      border-bottom: 1px solid var(--gold-border);
+    }
+    .cart-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--gold);
+    }
+    .cart-close {
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold-border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      color: var(--white-dim);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .cart-close:hover { border-color: var(--gold); color: var(--gold); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
+    .cart-item {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .cart-item-icon {
+      width: 56px; height: 56px;
+      background: #111;
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+    .cart-item-price { font-size: 13px; color: var(--gold); }
+    .cart-qty {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-btn {
+      width: 26px; height: 26px;
+      border: 1px solid var(--gold-border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      color: var(--gold);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .qty-btn:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+    .qty-val { font-size: 14px; color: var(--white); min-width: 16px; text-align: center; }
+    .cart-empty {
+      text-align: center;
+      padding: 48px 0;
+      color: #444;
+    }
+    .cart-empty span { font-size: 40px; display: block; margin-bottom: 12px; }
+    .cart-empty p { font-size: 13px; letter-spacing: 1px; }
+    .cart-footer {
+      padding: 24px;
+      border-top: 1px solid var(--gold-border);
+    }
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .cart-total-label {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white-dim);
+    }
+    .cart-total-amount {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--gold);
+    }
+    .btn-checkout {
+      width: 100%;
+      background: var(--gold);
+      color: var(--black);
+      padding: 16px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-radius: 2px;
+      transition: background var(--transition);
+    }
+    .btn-checkout:hover { background: var(--gold-light); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+      .categories-grid,
+      .products-grid,
+      .advantages-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .cart-sidebar { width: 320px; }
+    }
+    @media (max-width: 560px) {
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .advantages-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 44px; }
+      .hero-actions { flex-direction: column; }
+      .promo-timer { gap: 12px; }
+      .cart-sidebar { width: 100%; right: -100%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BARRE ANNONCE -->
+  <div class="announce-bar">
+    Livraison disponible à Dakar & partout au Sénégal &nbsp;|&nbsp; Paiement Wave · Orange Money · Carte
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-main">Fina</span>
+        <span class="logo-sub">Fashion</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="boutique.html">Boutique</a></li>
+        <li><a href="boutique.html?cat=habillement">Habillement</a></li>
+        <li><a href="boutique.html?cat=sac">Sacs</a></li>
+        <li><a href="boutique.html?cat=chaussure">Chaussures</a></li>
+        <li><a href="boutique.html?cat=accessoire">Accessoires</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-icon-btn" onclick="toggleCart()" title="Panier" aria-label="Ouvrir le panier">
+          🛒
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="burger" aria-label="Menu" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Nouvelle collection 2025</div>
+        <h1>L'élégance,<br><em>à votre portée</em></h1>
+        <p>Découvrez la mode haut de gamme signée Fina Fashion — habillement, sacs, chaussures et accessoires de classe, livrés partout au Sénégal.</p>
+        <div class="hero-actions">
+          <a href="boutique.html" class="btn-primary">Découvrir la collection</a>
+          <a href="#categories" class="btn-outline">Nos catégories</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÉGORIES -->
+  <section id="categories">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Collections</div>
+        <h2 class="section-title">Explorez<br>nos univers</h2>
+        <p class="section-sub">Chaque pièce est sélectionnée avec soin pour vous offrir le meilleur du style.</p>
+      </div>
+      <div class="categories-grid">
+        <a href="boutique.html?cat=habillement" class="cat-card reveal">
+          <span class="cat-icon">👗</span>
+          <div class="cat-info">
+            <span class="cat-name">Habillement</span>
+            <span class="cat-count">Voir la collection</span>
+          </div>
+        </a>
+        <a href="boutique.html?cat=sac" class="cat-card reveal">
+          <span class="cat-icon">👜</span>
+          <div class="cat-info">
+            <span class="cat-name">Sacs</span>
+            <span class="cat-count">Voir la collection</span>
+          </div>
+        </a>
+        <a href="boutique.html?cat=chaussure" class="cat-card reveal">
+          <span class="cat-icon">👠</span>
+          <div class="cat-info">
+            <span class="cat-name">Chaussures</span>
+            <span class="cat-count">Voir la collection</span>
+          </div>
+        </a>
+        <a href="boutique.html?cat=accessoire" class="cat-card reveal">
+          <span class="cat-icon">🕶</span>
+          <div class="cat-info">
+            <span class="cat-name">Accessoires</span>
+            <span class="cat-count">Voir la collection</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUITS VEDETTES -->
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Sélection</div>
+        <h2 class="section-title">Pièces vedettes</h2>
+        <p class="section-sub">Nos articles les plus appréciés par nos clientes.</p>
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+      <div style="text-align:center; margin-top:48px;">
+        <a href="boutique.html" class="btn-outline">Voir toute la boutique</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNIÈRE PROMO -->
+  <div class="promo-banner">
+    <div class="container">
+      <div class="section-label" style="justify-content:center;">Offre limitée</div>
+      <h2 class="section-title reveal">Soldes de saison</h2>
+      <p class="reveal">Jusqu'à -30% sur une sélection d'articles. Profitez-en avant la fin !</p>
+      <div class="promo-timer reveal">
+        <div class="timer-block">
+          <div class="timer-num" id="t-h">00</div>
+          <div class="timer-label">Heures</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-block">
+          <div class="timer-num" id="t-m">00</div>
+          <div class="timer-label">Minutes</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-block">
+          <div class="timer-num" id="t-s">00</div>
+          <div class="timer-label">Secondes</div>
+        </div>
+      </div>
+      <a href="boutique.html?sale=1" class="btn-primary reveal">Voir les soldes</a>
+    </div>
+  </div>
+
+  <!-- AVANTAGES -->
+  <div class="advantages">
+    <div class="container">
+      <div class="advantages-grid">
+        <div class="adv-item reveal">
+          <span class="adv-icon">🚚</span>
+          <div class="adv-title">Livraison Sénégal</div>
+          <p class="adv-text">Livraison rapide à Dakar et dans toutes les régions du Sénégal.</p>
+        </div>
+        <div class="adv-item reveal">
+          <span class="adv-icon">💳</span>
+          <div class="adv-title">Paiement sécurisé</div>
+          <p class="adv-text">Wave, Orange Money, carte bancaire ou paiement à la livraison.</p>
+        </div>
+        <div class="adv-item reveal">
+          <span class="adv-icon">✨</span>
+          <div class="adv-title">Qualité garantie</div>
+          <p class="adv-text">Chaque article est sélectionné pour son élégance et sa durabilité.</p>
+        </div>
+        <div class="adv-item reveal">
+          <span class="adv-icon">↩️</span>
+          <div class="adv-title">Retours faciles</div>
+          <p class="adv-text">Vous n'êtes pas satisfait(e) ? Nous trouvons une solution ensemble.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="container">
+      <div class="section-label reveal" style="justify-content:center;">Restez informé(e)</div>
+      <h2 class="section-title reveal">Nouvelles arrivées<br>& offres exclusives</h2>
+      <p class="section-sub reveal" style="margin:0 auto; text-align:center;">Inscrivez-vous pour recevoir nos nouveautés et offres spéciales en avant-première.</p>
+      <div class="newsletter-form reveal">
+        <input type="email" placeholder="Votre adresse email ou WhatsApp" id="nl-email" />
+        <button onclick="subscribeNewsletter()">S'inscrire</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">Fina Fashion</div>
+          <p class="footer-desc">Mode & Accessoires haut de gamme. Basée au Sénégal, Fina Fashion vous offre l'élégance accessible, livrée à votre porte.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" title="Instagram">📷</a>
+            <a href="#" class="social-btn" title="Facebook">📘</a>
+            <a href="#" class="social-btn" title="WhatsApp">📱</a>
+            <a href="#" class="social-btn" title="TikTok">🎵</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">Boutique</div>
+          <ul class="footer-links">
+            <li><a href="boutique.html?cat=habillement">Habillement</a></li>
+            <li><a href="boutique.html?cat=sac">Sacs</a></li>
+            <li><a href="boutique.html?cat=chaussure">Chaussures</a></li>
+            <li><a href="boutique.html?cat=accessoire">Accessoires</a></li>
+            <li><a href="boutique.html?sale=1">Soldes</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Aide</div>
+          <ul class="footer-links">
+            <li><a href="commande.html">Passer commande</a></li>
+            <li><a href="contact.html">Nous contacter</a></li>
+            <li><a href="#">Suivi de livraison</a></li>
+            <li><a href="#">Retours & échanges</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <ul class="footer-links">
+            <li><a href="tel:+221XXXXXXXX">📞 +221 XX XXX XX XX</a></li>
+            <li><a href="https://wa.me/221XXXXXXXX">💬 WhatsApp</a></li>
+            <li><a href="mailto:contact@finafashion.sn">✉️ contact@finafashion.sn</a></li>
+            <li><a href="#">📍 Dakar, Sénégal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Fina Fashion · Tous droits réservés · Dakar, Sénégal</p>
+        <div class="footer-payments">
+          <span class="payment-chip">Wave</span>
+          <span class="payment-chip">Orange Money</span>
+          <span class="payment-chip">Carte</span>
+          <span class="payment-chip">Livraison</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PANIER SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <span class="cart-title">Mon panier</span>
+      <button class="cart-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items-list"></div>
+    <div class="cart-footer" id="cart-footer" style="display:none;">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-amount" id="cart-total-amount">0 FCFA</span>
+      </div>
+      <button class="btn-checkout" onclick="window.location.href='commande.html'">Commander maintenant</button>
+    </div>
+  </div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    /* --- DONNÉES PRODUITS (à remplacer par tes vrais produits) --- */
+    const PRODUCTS = [
+      { id:1,  name:"Blazer Milano",     cat:"habillement", price:45000,  oldPrice:null,  badge:"new",  emoji:"🧥" },
+      { id:2,  name:"Robe de Soirée",    cat:"habillement", price:58000,  oldPrice:75000, badge:"sale", emoji:"👗" },
+      { id:3,  name:"Sac Cuir Premium",  cat:"sac",         price:65000,  oldPrice:null,  badge:"new",  emoji:"👜" },
+      { id:4,  name:"Pochette Dorée",    cat:"sac",         price:32000,  oldPrice:42000, badge:"sale", emoji:"👛" },
+      { id:5,  name:"Escarpins Classe",  cat:"chaussure",   price:38000,  oldPrice:null,  badge:"new",  emoji:"👠" },
+      { id:6,  name:"Sneakers Luxe",     cat:"chaussure",   price:42000,  oldPrice:55000, badge:"sale", emoji:"👟" },
+      { id:7,  name:"Lunettes Soleil",   cat:"accessoire",  price:18000,  oldPrice:null,  badge:"new",  emoji:"🕶" },
+      { id:8,  name:"Foulard en Soie",   cat:"accessoire",  price:22000,  oldPrice:28000, badge:"sale", emoji:"🧣" },
+    ];
+
+    /* Formatage prix FCFA */
+    function formatPrice(p) {
+      return p.toLocaleString('fr-FR') + ' FCFA';
+    }
+
+    /* --- RENDU PRODUITS --- */
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      grid.innerHTML = PRODUCTS.map(p => `
+        <div class="product-card reveal">
+          <div class="product-img">
+            ${p.badge ? `<span class="product-badge badge-${p.badge}">${p.badge === 'new' ? 'Nouveau' : 'Promo'}</span>` : ''}
+            ${p.emoji}
+            <div class="product-actions">
+              <button class="btn-add-cart" onclick="addToCart(${p.id})">Ajouter au panier</button>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-cat">${p.cat}</div>
+            <div class="product-name">${p.name}</div>
+            <div>
+              <span class="product-price">${formatPrice(p.price)}</span>
+              ${p.oldPrice ? `<span class="product-price-old">${formatPrice(p.oldPrice)}</span>` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+      observeReveal();
+    }
+
+    /* --- PANIER --- */
+    let cart = JSON.parse(localStorage.getItem('fina_cart') || '{}');
+    let cartOpen = false;
+
+    function saveCart() { localStorage.setItem('fina_cart', JSON.stringify(cart)); }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart();
+      updateCartBadge();
+      renderCartItems();
+      if (!cartOpen) toggleCart();
+    }
+
+    function removeFromCart(id) {
+      if (cart[id] > 1) cart[id]--;
+      else delete cart[id];
+      saveCart();
+      updateCartBadge();
+      renderCartItems();
+    }
+
+    function updateCartBadge() {
+      const total = Object.values(cart).reduce((a,b) => a+b, 0);
+      const badge = document.getElementById('cart-count');
+      badge.textContent = total;
+      badge.style.display = total > 0 ? 'flex' : 'none';
+    }
+
+    function renderCartItems() {
+      const list = document.getElementById('cart-items-list');
+      const footer = document.getElementById('cart-footer');
+      const keys = Object.keys(cart);
+      if (keys.length === 0) {
+        list.innerHTML = `<div class="cart-empty"><span>🛒</span><p>Votre panier est vide</p></div>`;
+        footer.style.display = 'none';
+        return;
+      }
+      footer.style.display = 'block';
+      let total = 0;
+      list.innerHTML = keys.map(id => {
+        const p = PRODUCTS.find(x => x.id == id);
+        if (!p) return '';
+        const sub = p.price * cart[id];
+        total += sub;
+        return `
+          <div class="cart-item">
+            <div class="cart-item-icon">${p.emoji}</div>
+            <div class="cart-item-info">
+              <div class="cart-item-name">${p.name}</div>
+              <div class="cart-item-price">${formatPrice(p.price)}</div>
+            </div>
+            <div class="cart-qty">
+              <button class="qty-btn" onclick="removeFromCart(${id})">−</button>
+              <span class="qty-val">${cart[id]}</span>
+              <button class="qty-btn" onclick="addToCart(${id})">+</button>
+            </div>
+          </div>`;
+      }).join('');
+      document.getElementById('cart-total-amount').textContent = formatPrice(total);
+    }
+
+    function toggleCart() {
+      cartOpen = !cartOpen;
+      document.getElementById('cart-overlay').classList.toggle('open', cartOpen);
+      document.getElementById('cart-sidebar').classList.toggle('open', cartOpen);
+      if (cartOpen) renderCartItems();
+    }
+
+    /* --- MENU MOBILE --- */
+    function toggleMenu() {
+      alert('Menu mobile — à connecter à la nav mobile dans boutique.html');
+    }
+
+    /* --- TIMER COMPTE À REBOURS --- */
+    function startTimer() {
+      const end = new Date();
+      end.setHours(end.getHours() + 23, end.getMinutes() + 47, end.getSeconds() + 30);
+      function tick() {
+        const now = new Date();
+        let diff = Math.max(0, end - now);
+        const h = Math.floor(diff / 3600000); diff %= 3600000;
+        const m = Math.floor(diff / 60000);   diff %= 60000;
+        const s = Math.floor(diff / 1000);
+        document.getElementById('t-h').textContent = String(h).padStart(2,'0');
+        document.getElementById('t-m').textContent = String(m).padStart(2,'0');
+        document.getElementById('t-s').textContent = String(s).padStart(2,'0');
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    /* --- NEWSLETTER --- */
+    function subscribeNewsletter() {
+      const v = document.getElementById('nl-email').value.trim();
+      if (!v) return;
+      alert('Merci ! Vous serez informé(e) des nouvelles arrivées Fina Fashion 🎉');
+      document.getElementById('nl-email').value = '';
+    }
+
+    /* --- SCROLL REVEAL --- */
+    function observeReveal() {
+      const els = document.querySelectorAll('.reveal');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach((e, i) => {
+          if (e.isIntersecting) {
+            setTimeout(() => e.target.classList.add('visible'), i * 80);
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(el => obs.observe(el));
+    }
+
+    /* --- INIT --- */
+    renderProducts();
+    updateCartBadge();
+    startTimer();
+    observeReveal();
+  </script>
+
+</body>
+</html>

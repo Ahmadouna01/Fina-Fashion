@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Finalisez votre commande Fina Fashion — Paiement Wave, Orange Money, Carte ou à la livraison." />
+  <title>Commander — Fina Fashion</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold:        #C9A84C;
+      --gold-light:  #E8D08A;
+      --gold-dim:    rgba(201,168,76,0.12);
+      --gold-border: rgba(201,168,76,0.25);
+      --black:       #0A0A0A;
+      --black-soft:  #141414;
+      --black-card:  #1A1A1A;
+      --white:       #F5F0E8;
+      --white-dim:   rgba(245,240,232,0.55);
+      --success:     #2D7A4F;
+      --success-bg:  rgba(45,122,79,0.12);
+      --error:       #8B2020;
+      --error-bg:    rgba(139,32,32,0.12);
+      --font-display:'Cormorant Garamond', serif;
+      --font-body:   'Jost', sans-serif;
+      --tr:          0.28s cubic-bezier(0.4,0,0.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: var(--font-body); border: none; background: none; }
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== HEADER ===== */
+    header {
+      background: rgba(10,10,10,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--gold-border);
+      position: sticky; top: 0; z-index: 100;
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .nav-logo { line-height: 1; }
+    .nav-logo .logo-main {
+      font-family: var(--font-display);
+      font-size: 26px; font-style: italic;
+      color: var(--gold); display: block;
+    }
+    .nav-logo .logo-sub {
+      font-size: 8px; letter-spacing: 5px;
+      text-transform: uppercase; color: var(--white-dim);
+    }
+    .nav-secure {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--white-dim);
+    }
+    .secure-badge {
+      background: var(--success-bg);
+      border: 1px solid rgba(45,122,79,0.3);
+      color: #5DBF8A;
+      padding: 4px 12px; border-radius: 20px;
+      font-size: 10px; letter-spacing: 1px;
+    }
+
+    /* ===== STEPS INDICATOR ===== */
+    .steps-bar {
+      background: var(--black-soft);
+      border-bottom: 1px solid var(--gold-border);
+      padding: 20px 0;
+    }
+    .steps {
+      display: flex; align-items: center;
+      justify-content: center; gap: 0;
+      max-width: 600px; margin: 0 auto;
+    }
+    .step {
+      display: flex; align-items: center; gap: 10px;
+      flex: 1; position: relative;
+    }
+    .step:not(:last-child)::after {
+      content: '';
+      flex: 1; height: 1px;
+      background: var(--gold-border);
+      margin: 0 12px;
+    }
+    .step.done:not(:last-child)::after { background: var(--gold); }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid var(--gold-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; color: var(--white-dim);
+      flex-shrink: 0; transition: all var(--tr);
+    }
+    .step.active .step-num {
+      background: var(--gold); border-color: var(--gold);
+      color: var(--black); font-weight: 500;
+    }
+    .step.done .step-num {
+      background: var(--success); border-color: var(--success); color: #fff;
+    }
+    .step-label {
+      font-size: 11px; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--white-dim);
+      white-space: nowrap;
+    }
+    .step.active .step-label { color: var(--gold); }
+    .step.done .step-label { color: #5DBF8A; }
+
+    /* ===== LAYOUT PRINCIPAL ===== */
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 32px;
+      padding: 48px 0 80px;
+      align-items: start;
+    }
+
+    /* ===== CARTES SECTIONS ===== */
+    .section-card {
+      background: var(--black-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 6px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .section-card-title {
+      font-family: var(--font-display);
+      font-size: 22px; color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .section-card-sub {
+      font-size: 12px; color: var(--white-dim);
+      margin-bottom: 24px; letter-spacing: 0.5px;
+    }
+
+    /* ===== FORMULAIRE ===== */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-row.single { grid-template-columns: 1fr; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-label {
+      font-size: 10px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--white-dim);
+    }
+    .form-input {
+      background: var(--black-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--white); padding: 13px 16px;
+      font-family: var(--font-body); font-size: 14px;
+      border-radius: 3px; outline: none;
+      transition: border-color var(--tr);
+    }
+    .form-input::placeholder { color: #3a3a3a; }
+    .form-input:focus { border-color: var(--gold); }
+    .form-input.error { border-color: var(--error); }
+    .form-select {
+      background: var(--black-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--white); padding: 13px 16px;
+      font-family: var(--font-body); font-size: 14px;
+      border-radius: 3px; outline: none; cursor: pointer;
+      transition: border-color var(--tr);
+    }
+    .form-select:focus { border-color: var(--gold); }
+    .field-error {
+      font-size: 11px; color: #E57373;
+      display: none; letter-spacing: 0.5px;
+    }
+    .field-error.show { display: block; }
+
+    /* ===== OPTIONS DE PAIEMENT ===== */
+    .payment-options { display: flex; flex-direction: column; gap: 12px; }
+    .pay-opt {
+      border: 1px solid var(--gold-border);
+      border-radius: 5px; padding: 18px 20px;
+      cursor: pointer; transition: all var(--tr);
+      position: relative; overflow: hidden;
+    }
+    .pay-opt:hover { border-color: var(--gold); background: var(--gold-dim); }
+    .pay-opt.selected { border-color: var(--gold); background: var(--gold-dim); }
+    .pay-opt input[type="radio"] { display: none; }
+    .pay-opt-header {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .pay-radio {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 1px solid var(--gold-border);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all var(--tr);
+    }
+    .pay-opt.selected .pay-radio {
+      border-color: var(--gold); background: var(--gold);
+    }
+    .pay-radio-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--black); opacity: 0;
+      transition: opacity var(--tr);
+    }
+    .pay-opt.selected .pay-radio-dot { opacity: 1; }
+    .pay-icon {
+      width: 44px; height: 44px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .pay-info { flex: 1; }
+    .pay-name {
+      font-size: 14px; font-weight: 500; color: var(--white);
+      margin-bottom: 2px;
+    }
+    .pay-desc { font-size: 12px; color: var(--white-dim); }
+    .pay-badge {
+      font-size: 10px; padding: 3px 10px; border-radius: 20px;
+      font-weight: 500; letter-spacing: 1px;
+    }
+    .pay-details {
+      margin-top: 16px; padding-top: 16px;
+      border-top: 1px solid var(--gold-border);
+      display: none;
+    }
+    .pay-opt.selected .pay-details { display: block; }
+
+    /* Wave */
+    .wave-icon { background: #1B87E5; color: #fff; }
+    .wave-badge { background: rgba(27,135,229,0.15); color: #5AB4F5; border: 1px solid rgba(27,135,229,0.3); }
+
+    /* Orange Money */
+    .om-icon { background: #FF6600; color: #fff; }
+    .om-badge { background: rgba(255,102,0,0.15); color: #FFA05A; border: 1px solid rgba(255,102,0,0.3); }
+
+    /* Carte */
+    .card-icon { background: #2D4B8E; color: #fff; font-size: 16px; }
+    .card-badge { background: rgba(45,75,142,0.15); color: #7B9FE0; border: 1px solid rgba(45,75,142,0.3); }
+
+    /* Livraison */
+    .delivery-icon { background: var(--gold-dim); color: var(--gold); font-size: 22px; border: 1px solid var(--gold-border); }
+    .delivery-badge { background: var(--gold-dim); color: var(--gold); border: 1px solid var(--gold-border); }
+
+    /* ===== DETAIL WAVE ===== */
+    .wave-number-display {
+      background: var(--black-soft);
+      border: 1px solid rgba(27,135,229,0.3);
+      border-radius: 4px; padding: 16px;
+      text-align: center;
+    }
+    .wave-number-display p { font-size: 12px; color: var(--white-dim); margin-bottom: 6px; }
+    .wave-number-display .number {
+      font-family: var(--font-display); font-size: 26px;
+      color: #5AB4F5; letter-spacing: 2px;
+    }
+    .wave-step {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid rgba(201,168,76,0.08);
+      font-size: 13px; color: var(--white-dim);
+    }
+    .wave-step:last-child { border-bottom: none; }
+    .wave-step-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(27,135,229,0.2); color: #5AB4F5;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 500; flex-shrink: 0;
+    }
+
+    /* ===== DETAIL ORANGE MONEY ===== */
+    .om-number-display {
+      background: var(--black-soft);
+      border: 1px solid rgba(255,102,0,0.3);
+      border-radius: 4px; padding: 16px;
+      text-align: center; margin-bottom: 12px;
+    }
+    .om-number-display .number {
+      font-family: var(--font-display); font-size: 26px;
+      color: #FFA05A; letter-spacing: 2px;
+    }
+
+    /* ===== DETAIL CARTE ===== */
+    .card-form { display: flex; flex-direction: column; gap: 12px; }
+    .card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card-input {
+      background: var(--black-soft);
+      border: 1px solid rgba(45,75,142,0.4);
+      color: var(--white); padding: 12px 14px;
+      font-family: var(--font-body); font-size: 14px;
+      border-radius: 3px; outline: none; width: 100%;
+      transition: border-color var(--tr);
+    }
+    .card-input::placeholder { color: #3a3a3a; }
+    .card-input:focus { border-color: #7B9FE0; }
+    .card-logos { display: flex; gap: 8px; margin-top: 8px; }
+    .card-logo {
+      background: var(--black-soft); border: 1px solid var(--gold-border);
+      border-radius: 4px; padding: 4px 10px;
+      font-size: 11px; color: var(--white-dim); letter-spacing: 1px;
+    }
+
+    /* ===== QR CODE LIVRAISON ===== */
+    .qr-block {
+      text-align: center; padding: 20px;
+      background: var(--black-soft); border-radius: 4px;
+      border: 1px solid var(--gold-border);
+    }
+    .qr-visual {
+      width: 140px; height: 140px; margin: 0 auto 16px;
+      background: #fff; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 80px; position: relative;
+    }
+    .qr-visual::after {
+      content: '';
+      position: absolute; inset: 8px;
+      border: 3px solid var(--gold);
+      border-radius: 4px; opacity: 0.4;
+    }
+    .qr-block p {
+      font-size: 12px; color: var(--white-dim);
+      line-height: 1.7; margin-top: 8px;
+    }
+
+    /* ===== RÉCAPITULATIF COMMANDE (droite) ===== */
+    .order-summary {
+      position: sticky; top: 88px;
+      background: var(--black-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 6px; overflow: hidden;
+    }
+    .summary-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--gold-border);
+      font-family: var(--font-display);
+      font-size: 20px; color: var(--gold);
+      display: flex; align-items: center;
+      justify-content: space-between;
+    }
+    .summary-count {
+      font-size: 12px; color: var(--white-dim);
+      font-family: var(--font-body);
+    }
+    .summary-items { padding: 16px 24px; max-height: 300px; overflow-y: auto; }
+    .summary-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+    .summary-item:last-child { border-bottom: none; }
+    .summary-item-icon {
+      width: 46px; height: 46px; background: #111;
+      border-radius: 4px; display: flex;
+      align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .summary-item-info { flex: 1; }
+    .summary-item-name {
+      font-size: 13px; color: var(--white); font-weight: 400;
+    }
+    .summary-item-qty { font-size: 11px; color: var(--white-dim); }
+    .summary-item-price { font-size: 13px; color: var(--gold); white-space: nowrap; }
+    .summary-totals {
+      padding: 16px 24px;
+      border-top: 1px solid var(--gold-border);
+    }
+    .total-row {
+      display: flex; justify-content: space-between;
+      font-size: 13px; padding: 6px 0;
+      color: var(--white-dim);
+    }
+    .total-row.main {
+      font-size: 16px; color: var(--white);
+      border-top: 1px solid var(--gold-border);
+      padding-top: 14px; margin-top: 6px;
+    }
+    .total-row.main span:last-child {
+      font-family: var(--font-display);
+      font-size: 24px; color: var(--gold);
+    }
+    .total-livraison { color: #5DBF8A; }
+    .summary-actions { padding: 0 24px 24px; }
+    .btn-place-order {
+      width: 100%; background: var(--gold);
+      color: var(--black); padding: 17px;
+      font-size: 12px; letter-spacing: 3px;
+      text-transform: uppercase; font-weight: 500;
+      border-radius: 3px; transition: background var(--tr);
+      margin-bottom: 12px;
+    }
+    .btn-place-order:hover { background: var(--gold-light); }
+    .btn-place-order:disabled {
+      background: #2a2a2a; color: #444;
+      cursor: not-allowed;
+    }
+    .back-link {
+      display: block; text-align: center;
+      font-size: 12px; color: var(--white-dim);
+      letter-spacing: 1px; transition: color var(--tr);
+    }
+    .back-link:hover { color: var(--gold); }
+    .secure-note {
+      display: flex; align-items: center; gap: 8px;
+      justify-content: center; margin-top: 16px;
+      font-size: 11px; color: #444; letter-spacing: 0.5px;
+    }
+    .promo-section {
+      padding: 16px 24px;
+      border-top: 1px solid var(--gold-border);
+    }
+    .promo-form { display: flex; gap: 0; }
+    .promo-input {
+      flex: 1; background: var(--black-soft);
+      border: 1px solid var(--gold-border); border-right: none;
+      color: var(--white); padding: 10px 14px;
+      font-family: var(--font-body); font-size: 12px;
+      border-radius: 3px 0 0 3px; outline: none;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .promo-input::placeholder { text-transform: none; color: #3a3a3a; }
+    .promo-input:focus { border-color: var(--gold); }
+    .promo-btn {
+      background: var(--gold-dim); border: 1px solid var(--gold-border);
+      color: var(--gold); padding: 10px 16px;
+      font-size: 11px; letter-spacing: 1px;
+      text-transform: uppercase; border-radius: 0 3px 3px 0;
+      transition: all var(--tr);
+    }
+    .promo-btn:hover { background: var(--gold); color: var(--black); }
+    .promo-ok {
+      font-size: 12px; color: #5DBF8A;
+      margin-top: 6px; display: none;
+    }
+
+    /* ===== MODAL CONFIRMATION ===== */
+    .modal-bg {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 500; display: none;
+      align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--black-card);
+      border: 1px solid var(--gold);
+      border-radius: 8px; padding: 48px 40px;
+      text-align: center; max-width: 480px; width: 100%;
+      animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes popIn {
+      from { opacity:0; transform: scale(0.85); }
+      to   { opacity:1; transform: scale(1); }
+    }
+    .modal-icon { font-size: 56px; margin-bottom: 20px; }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 32px; color: var(--gold); margin-bottom: 12px;
+    }
+    .modal-sub { font-size: 14px; color: var(--white-dim); line-height: 1.8; margin-bottom: 28px; }
+    .modal-ref {
+      background: var(--black-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 4px; padding: 12px;
+      font-family: var(--font-display); font-size: 22px;
+      color: var(--gold); letter-spacing: 3px;
+      margin-bottom: 28px;
+    }
+    .modal-btn {
+      background: var(--gold); color: var(--black);
+      padding: 14px 36px; border-radius: 3px;
+      font-size: 11px; letter-spacing: 3px;
+      text-transform: uppercase; font-weight: 500;
+      transition: background var(--tr);
+    }
+    .modal-btn:hover { background: var(--gold-light); }
+
+    /* ===== EMPTY CART ===== */
+    .empty-cart {
+      text-align: center; padding: 80px 0;
+    }
+    .empty-cart span { font-size: 64px; display: block; margin-bottom: 20px; }
+    .empty-cart h2 {
+      font-family: var(--font-display); font-size: 32px;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .empty-cart p { font-size: 14px; color: var(--white-dim); margin-bottom: 28px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 860px) {
+      .checkout-layout { grid-template-columns: 1fr; }
+      .order-summary { position: static; margin-bottom: 24px; }
+      .steps .step-label { display: none; }
+    }
+    @media (max-width: 560px) {
+      .form-row { grid-template-columns: 1fr; }
+      .card-row { grid-template-columns: 1fr; }
+      .section-card { padding: 20px 16px; }
+      .modal { padding: 32px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-main">Fina</span>
+        <span class="logo-sub">Fashion</span>
+      </a>
+      <div class="nav-secure">
+        <span>Paiement</span>
+        <span class="secure-badge">🔒 Sécurisé</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- STEPS -->
+  <div class="steps-bar">
+    <div class="steps">
+      <div class="step done">
+        <div class="step-num">✓</div>
+        <span class="step-label">Panier</span>
+      </div>
+      <div class="step active">
+        <div class="step-num">2</div>
+        <span class="step-label">Livraison</span>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <span class="step-label">Paiement</span>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <span class="step-label">Confirmation</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="main-container">
+
+    <!-- PANIER VIDE -->
+    <div class="empty-cart" id="empty-state" style="display:none;">
+      <span>🛒</span>
+      <h2>Votre panier est vide</h2>
+      <p>Ajoutez des articles avant de passer commande.</p>
+      <a href="boutique.html" style="background:var(--gold);color:var(--black);padding:14px 32px;border-radius:3px;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:500;">
+        Voir la boutique
+      </a>
+    </div>
+
+    <!-- LAYOUT CHECKOUT -->
+    <div class="checkout-layout" id="checkout-layout">
+
+      <!-- COLONNE GAUCHE -->
+      <div>
+
+        <!-- 1. INFORMATIONS CLIENT -->
+        <div class="section-card">
+          <div class="section-card-title">Vos informations</div>
+          <div class="section-card-sub">Nous en avons besoin pour préparer votre commande</div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Prénom *</label>
+              <input class="form-input" id="f-prenom" type="text" placeholder="Fatou" />
+              <span class="field-error" id="err-prenom">Veuillez entrer votre prénom</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nom *</label>
+              <input class="form-input" id="f-nom" type="text" placeholder="Diallo" />
+              <span class="field-error" id="err-nom">Veuillez entrer votre nom</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Téléphone / WhatsApp *</label>
+              <input class="form-input" id="f-tel" type="tel" placeholder="+221 77 XXX XX XX" />
+              <span class="field-error" id="err-tel">Numéro de téléphone requis</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email (facultatif)</label>
+              <input class="form-input" id="f-email" type="email" placeholder="votre@email.com" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. LIVRAISON -->
+        <div class="section-card">
+          <div class="section-card-title">Adresse de livraison</div>
+          <div class="section-card-sub">Où souhaitez-vous recevoir votre commande ?</div>
+
+          <div class="form-row single">
+            <div class="form-group">
+              <label class="form-label">Ville / Quartier *</label>
+              <select class="form-select" id="f-ville" onchange="updateLivraison()">
+                <option value="">Sélectionnez votre ville</option>
+                <optgroup label="Dakar">
+                  <option value="dakar-centre" data-prix="0">Dakar Centre — Livraison offerte</option>
+                  <option value="dakar-banlieue" data-prix="1000">Dakar Banlieue (Pikine, Guédiawaye…) — 1 000 FCFA</option>
+                  <option value="dakar-rufisque" data-prix="1500">Rufisque — 1 500 FCFA</option>
+                </optgroup>
+                <optgroup label="Autres régions">
+                  <option value="thies" data-prix="2500">Thiès — 2 500 FCFA</option>
+                  <option value="saint-louis" data-prix="3500">Saint-Louis — 3 500 FCFA</option>
+                  <option value="ziguinchor" data-prix="4000">Ziguinchor — 4 000 FCFA</option>
+                  <option value="touba" data-prix="3000">Touba — 3 000 FCFA</option>
+                  <option value="kaolack" data-prix="3000">Kaolack — 3 000 FCFA</option>
+                  <option value="autre" data-prix="4500">Autre région — 4 500 FCFA</option>
+                </optgroup>
+              </select>
+              <span class="field-error" id="err-ville">Veuillez sélectionner votre ville</span>
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="form-group">
+              <label class="form-label">Adresse précise *</label>
+              <input class="form-input" id="f-adresse" type="text" placeholder="Ex : HLM Grand Yoff, Rue 10, Villa 23" />
+              <span class="field-error" id="err-adresse">Adresse de livraison requise</span>
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="form-group">
+              <label class="form-label">Instructions pour le livreur (facultatif)</label>
+              <input class="form-input" id="f-note" type="text" placeholder="Ex : Sonner au portail bleu, demander Fatou" />
+            </div>
+          </div>
+
+          <div style="background:var(--black-soft);border:1px solid var(--gold-border);border-radius:4px;padding:14px 16px;margin-top:8px;">
+            <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">Délai de livraison estimé</div>
+            <div style="font-size:13px;color:var(--white-dim);" id="delai-texte">Sélectionnez votre ville pour voir le délai</div>
+          </div>
+        </div>
+
+        <!-- 3. MODE DE PAIEMENT -->
+        <div class="section-card">
+          <div class="section-card-title">Mode de paiement</div>
+          <div class="section-card-sub">Choisissez comment vous souhaitez payer</div>
+
+          <div class="payment-options">
+
+            <!-- WAVE -->
+            <div class="pay-opt" onclick="selectPay(this,'wave')">
+              <input type="radio" name="payment" value="wave" />
+              <div class="pay-opt-header">
+                <div class="pay-radio"><div class="pay-radio-dot"></div></div>
+                <div class="pay-icon wave-icon" style="font-size:15px;font-weight:800;">W</div>
+                <div class="pay-info">
+                  <div class="pay-name">Wave</div>
+                  <div class="pay-desc">Paiement instantané via Wave — très populaire au Sénégal</div>
+                </div>
+                <span class="pay-badge wave-badge">Recommandé</span>
+              </div>
+              <div class="pay-details">
+                <div class="wave-number-display" style="margin-bottom:14px;">
+                  <p>Envoyer le paiement au numéro Wave Fina Fashion</p>
+                  <div class="number">+221 77 XXX XX XX</div>
+                </div>
+                <div class="wave-step">
+                  <div class="wave-step-num">1</div>
+                  Ouvrez l'application Wave sur votre téléphone
+                </div>
+                <div class="wave-step">
+                  <div class="wave-step-num">2</div>
+                  Appuyez sur "Envoyer de l'argent" et entrez le numéro ci-dessus
+                </div>
+                <div class="wave-step">
+                  <div class="wave-step-num">3</div>
+                  Entrez le montant total de votre commande
+                </div>
+                <div class="wave-step">
+                  <div class="wave-step-num">4</div>
+                  Dans le message, écrivez votre <strong style="color:var(--gold)">nom + numéro de commande</strong>
+                </div>
+                <div class="wave-step">
+                  <div class="wave-step-num">5</div>
+                  Confirmez le paiement — vous recevrez une confirmation par WhatsApp
+                </div>
+              </div>
+            </div>
+
+            <!-- ORANGE MONEY -->
+            <div class="pay-opt" onclick="selectPay(this,'orange')">
+              <input type="radio" name="payment" value="orange" />
+              <div class="pay-opt-header">
+                <div class="pay-radio"><div class="pay-radio-dot"></div></div>
+                <div class="pay-icon om-icon" style="font-size:13px;font-weight:800;">OM</div>
+                <div class="pay-info">
+                  <div class="pay-name">Orange Money</div>
+                  <div class="pay-desc">Paiement via Orange Money Sénégal</div>
+                </div>
+                <span class="pay-badge om-badge">Orange SN</span>
+              </div>
+              <div class="pay-details">
+                <div class="om-number-display">
+                  <p style="font-size:12px;color:var(--white-dim);margin-bottom:6px;">Numéro marchand Orange Money</p>
+                  <div class="number">+221 77 XXX XX XX</div>
+                </div>
+                <div style="font-size:13px;color:var(--white-dim);line-height:1.8;">
+                  Composez <strong style="color:#FFA05A">*144#</strong> sur votre téléphone Orange, choisissez "Paiement marchand", entrez le numéro ci-dessus et le montant de votre commande. Confirmez avec votre code secret.
+                </div>
+              </div>
+            </div>
+
+            <!-- CARTE BANCAIRE -->
+            <div class="pay-opt" onclick="selectPay(this,'carte')">
+              <input type="radio" name="payment" value="carte" />
+              <div class="pay-opt-header">
+                <div class="pay-radio"><div class="pay-radio-dot"></div></div>
+                <div class="pay-icon card-icon">💳</div>
+                <div class="pay-info">
+                  <div class="pay-name">Carte bancaire</div>
+                  <div class="pay-desc">Visa, Mastercard — paiement 100% sécurisé</div>
+                </div>
+                <span class="pay-badge card-badge">Sécurisé</span>
+              </div>
+              <div class="pay-details">
+                <div class="card-form">
+                  <div class="form-group">
+                    <label class="form-label" style="color:rgba(123,159,224,0.8);">Numéro de carte</label>
+                    <input class="card-input" id="card-num" type="text" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCard(this)" />
+                  </div>
+                  <div class="card-row">
+                    <div class="form-group">
+                      <label class="form-label" style="color:rgba(123,159,224,0.8);">Expiration</label>
+                      <input class="card-input" id="card-exp" type="text" placeholder="MM/AA" maxlength="5" oninput="formatExp(this)" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" style="color:rgba(123,159,224,0.8);">CVV</label>
+                      <input class="card-input" id="card-cvv" type="text" placeholder="123" maxlength="3" oninput="this.value=this.value.replace(/\D/g,'')" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" style="color:rgba(123,159,224,0.8);">Nom sur la carte</label>
+                    <input class="card-input" id="card-name" type="text" placeholder="FATOU DIALLO" style="text-transform:uppercase;" />
+                  </div>
+                  <div class="card-logos">
+                    <span class="card-logo">VISA</span>
+                    <span class="card-logo">MASTERCARD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAIEMENT LIVRAISON + QR -->
+            <div class="pay-opt" onclick="selectPay(this,'livraison')">
+              <input type="radio" name="payment" value="livraison" />
+              <div class="pay-opt-header">
+                <div class="pay-radio"><div class="pay-radio-dot"></div></div>
+                <div class="pay-icon delivery-icon">📦</div>
+                <div class="pay-info">
+                  <div class="pay-name">Paiement à la livraison</div>
+                  <div class="pay-desc">Payez en cash ou par QR code quand le livreur arrive</div>
+                </div>
+                <span class="pay-badge delivery-badge">Cash / QR</span>
+              </div>
+              <div class="pay-details">
+                <div class="qr-block">
+                  <div class="qr-visual">🔲</div>
+                  <div style="font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">QR Code de paiement</div>
+                  <p>À la réception de votre colis, le livreur vous présentera un QR code Wave ou Orange Money. Scannez-le avec votre téléphone pour payer le montant exact. Vous pouvez aussi payer en <strong style="color:var(--white)">espèces</strong>.</p>
+                </div>
+                <div style="margin-top:12px;background:var(--black-soft);border:1px solid var(--gold-border);border-radius:4px;padding:12px;font-size:12px;color:var(--white-dim);line-height:1.7;">
+                  ⚠️ Un acompte de <strong style="color:var(--gold)">30%</strong> peut être demandé pour les commandes hors Dakar. Notre équipe vous contactera par WhatsApp après validation.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- COLONNE DROITE : RÉCAPITULATIF -->
+      <div>
+        <div class="order-summary">
+          <div class="summary-header">
+            Récapitulatif
+            <span class="summary-count" id="summary-count"></span>
+          </div>
+
+          <div class="summary-items" id="summary-items"></div>
+
+          <div class="promo-section">
+            <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--white-dim);margin-bottom:10px;">Code promo</div>
+            <div class="promo-form">
+              <input class="promo-input" id="promo-input" placeholder="Entrez votre code" />
+              <button class="promo-btn" onclick="applyPromo()">Appliquer</button>
+            </div>
+            <div class="promo-ok" id="promo-ok">✓ Code FINA10 appliqué — 10% de réduction !</div>
+          </div>
+
+          <div class="summary-totals">
+            <div class="total-row">
+              <span>Sous-total</span>
+              <span id="total-sous">0 FCFA</span>
+            </div>
+            <div class="total-row">
+              <span>Livraison</span>
+              <span id="total-livraison" class="total-livraison">—</span>
+            </div>
+            <div class="total-row" id="row-promo" style="display:none;">
+              <span>Réduction (10%)</span>
+              <span id="total-promo" style="color:#5DBF8A;">— 0 FCFA</span>
+            </div>
+            <div class="total-row main">
+              <span>Total</span>
+              <span id="total-final">0 FCFA</span>
+            </div>
+          </div>
+
+          <div class="summary-actions">
+            <button class="btn-place-order" id="btn-order" onclick="placeOrder()">
+              Confirmer la commande
+            </button>
+            <a href="boutique.html" class="back-link">← Continuer mes achats</a>
+            <div class="secure-note">
+              🔒 Paiement 100% sécurisé · Données protégées
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMATION -->
+  <div class="modal-bg" id="modal-confirm">
+    <div class="modal">
+      <div class="modal-icon">🎉</div>
+      <div class="modal-title">Commande confirmée !</div>
+      <div class="modal-sub">
+        Merci pour votre confiance, <strong id="modal-prenom" style="color:var(--gold)"></strong> !<br>
+        Votre commande a été enregistrée. Nous vous contacterons sur WhatsApp sous peu pour confirmer la livraison.
+      </div>
+      <div class="modal-ref" id="modal-ref">FF-000000</div>
+      <button class="modal-btn" onclick="goHome()">Retour à l'accueil</button>
+    </div>
+  </div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+
+    /* === MÊME LISTE DE PRODUITS QUE boutique.html === */
+    const PRODUCTS = [
+      { id:1,  name:"Blazer Milano",        cat:"habillement", price:45000,  emoji:"🧥" },
+      { id:2,  name:"Robe de Soirée Noire", cat:"habillement", price:58000,  emoji:"👗" },
+      { id:3,  name:"Chemise Lin Dorée",    cat:"habillement", price:28000,  emoji:"👔" },
+      { id:4,  name:"Manteau Camel",        cat:"habillement", price:82000,  emoji:"🧥" },
+      { id:5,  name:"Ensemble Bogolan",     cat:"habillement", price:35000,  emoji:"👘" },
+      { id:6,  name:"Robe Wax Élégance",    cat:"habillement", price:32000,  emoji:"👗" },
+      { id:7,  name:"Sac Cuir Premium",     cat:"sac",         price:65000,  emoji:"👜" },
+      { id:8,  name:"Pochette Dorée",       cat:"sac",         price:32000,  emoji:"👛" },
+      { id:9,  name:"Tote Bag Luxe",        cat:"sac",         price:28000,  emoji:"🛍" },
+      { id:10, name:"Sac Croco Noir",       cat:"sac",         price:95000,  emoji:"💼" },
+      { id:11, name:"Mini Sac Velours",     cat:"sac",         price:24000,  emoji:"👜" },
+      { id:12, name:"Escarpins Nude",       cat:"chaussure",   price:38000,  emoji:"👠" },
+      { id:13, name:"Sneakers Luxe Blanc",  cat:"chaussure",   price:42000,  emoji:"👟" },
+      { id:14, name:"Bottes Chelsea Noir",  cat:"chaussure",   price:68000,  emoji:"👢" },
+      { id:15, name:"Mules Dorées",         cat:"chaussure",   price:34000,  emoji:"🥿" },
+      { id:16, name:"Sandales Tressées",    cat:"chaussure",   price:22000,  emoji:"👡" },
+      { id:17, name:"Lunettes Soleil Gold", cat:"accessoire",  price:18000,  emoji:"🕶" },
+      { id:18, name:"Foulard en Soie",      cat:"accessoire",  price:22000,  emoji:"🧣" },
+      { id:19, name:"Ceinture Cuir",        cat:"accessoire",  price:16000,  emoji:"🎀" },
+      { id:20, name:"Chapeau Élégant",      cat:"accessoire",  price:14000,  emoji:"👒" },
+      { id:21, name:"Collier Doré",         cat:"accessoire",  price:12000,  emoji:"📿" },
+      { id:22, name:"Bracelet Manchette",   cat:"accessoire",  price:9500,   emoji:"⌚" },
+    ];
+
+    /* === ÉTAT === */
+    let cart         = JSON.parse(localStorage.getItem('fina_cart') || '{}');
+    let prixLivraison = 0;
+    let promoApplied  = false;
+    let selectedPay   = '';
+
+    const DELAIS = {
+      'dakar-centre':   { delai: '24h', info: 'Livraison en 24h — Offerte !' },
+      'dakar-banlieue': { delai: '24-48h', info: 'Livraison en 24 à 48h — 1 000 FCFA' },
+      'dakar-rufisque': { delai: '48h', info: 'Livraison en 48h — 1 500 FCFA' },
+      'thies':          { delai: '2-3 jours', info: 'Livraison en 2 à 3 jours — 2 500 FCFA' },
+      'saint-louis':    { delai: '3-4 jours', info: 'Livraison en 3 à 4 jours — 3 500 FCFA' },
+      'ziguinchor':     { delai: '4-5 jours', info: 'Livraison en 4 à 5 jours — 4 000 FCFA' },
+      'touba':          { delai: '3-4 jours', info: 'Livraison en 3 à 4 jours — 3 000 FCFA' },
+      'kaolack':        { delai: '2-3 jours', info: 'Livraison en 2 à 3 jours — 3 000 FCFA' },
+      'autre':          { delai: '5-7 jours', info: 'Livraison en 5 à 7 jours — 4 500 FCFA' },
+    };
+
+    /* === INIT === */
+    function init() {
+      const keys = Object.keys(cart);
+      if (keys.length === 0) {
+        document.getElementById('empty-state').style.display = 'block';
+        document.getElementById('checkout-layout').style.display = 'none';
+        return;
+      }
+      renderSummary();
+    }
+
+    /* === FORMAT PRIX === */
+    function fmt(p) { return p.toLocaleString('fr-FR') + ' FCFA'; }
+
+    /* === RÉCAPITULATIF === */
+    function renderSummary() {
+      const keys = Object.keys(cart);
+      let sous = 0;
+      let html = '';
+      let count = 0;
+      keys.forEach(id => {
+        const p = PRODUCTS.find(x => x.id == id);
+        if (!p) return;
+        const qty = cart[id];
+        const sub = p.price * qty;
+        sous += sub;
+        count += qty;
+        html += `<div class="summary-item">
+          <div class="summary-item-icon">${p.emoji}</div>
+          <div class="summary-item-info">
+            <div class="summary-item-name">${p.name}</div>
+            <div class="summary-item-qty">Qté : ${qty}</div>
+          </div>
+          <div class="summary-item-price">${fmt(sub)}</div>
+        </div>`;
+      });
+      document.getElementById('summary-items').innerHTML = html;
+      document.getElementById('summary-count').textContent = count + ' article' + (count > 1 ? 's' : '');
+      updateTotals(sous);
+    }
+
+    function updateTotals(sous) {
+      const s = sous || calcSousTotal();
+      const promo = promoApplied ? Math.round(s * 0.10) : 0;
+      const total = s - promo + prixLivraison;
+      document.getElementById('total-sous').textContent = fmt(s);
+      document.getElementById('total-livraison').textContent =
+        prixLivraison === 0 && document.getElementById('f-ville').value
+          ? '🎁 Offerte' : (prixLivraison > 0 ? fmt(prixLivraison) : '—');
+      document.getElementById('total-promo').textContent = '— ' + fmt(promo);
+      document.getElementById('row-promo').style.display = promoApplied ? 'flex' : 'none';
+      document.getElementById('total-final').textContent = fmt(total);
+    }
+
+    function calcSousTotal() {
+      return Object.keys(cart).reduce((acc, id) => {
+        const p = PRODUCTS.find(x => x.id == id);
+        return acc + (p ? p.price * cart[id] : 0);
+      }, 0);
+    }
+
+    /* === LIVRAISON === */
+    function updateLivraison() {
+      const sel = document.getElementById('f-ville');
+      const opt = sel.options[sel.selectedIndex];
+      prixLivraison = parseInt(opt.dataset.prix || 0);
+      const ville = sel.value;
+      const info = DELAIS[ville];
+      document.getElementById('delai-texte').textContent = info ? info.info : 'Sélectionnez votre ville';
+      updateTotals();
+    }
+
+    /* === MODE PAIEMENT === */
+    function selectPay(el, mode) {
+      document.querySelectorAll('.pay-opt').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedPay = mode;
+    }
+
+    /* === PROMO === */
+    function applyPromo() {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      if (code === 'FINA10') {
+        promoApplied = true;
+        document.getElementById('promo-ok').style.display = 'block';
+        updateTotals();
+      } else {
+        document.getElementById('promo-ok').textContent = '✗ Code invalide';
+        document.getElementById('promo-ok').style.color = '#E57373';
+        document.getElementById('promo-ok').style.display = 'block';
+      }
+    }
+
+    /* === FORMAT CARTE === */
+    function formatCard(el) {
+      let v = el.value.replace(/\D/g, '').substring(0, 16);
+      el.value = v.replace(/(.{4})/g, '$1 ').trim();
+    }
+    function formatExp(el) {
+      let v = el.value.replace(/\D/g, '').substring(0, 4);
+      if (v.length > 2) v = v.substring(0,2) + '/' + v.substring(2);
+      el.value = v;
+    }
+
+    /* === VALIDATION === */
+    function validate() {
+      let ok = true;
+      const fields = [
+        { id: 'f-prenom', err: 'err-prenom' },
+        { id: 'f-nom',    err: 'err-nom'    },
+        { id: 'f-tel',    err: 'err-tel'    },
+        { id: 'f-adresse',err: 'err-adresse'},
+      ];
+      fields.forEach(f => {
+        const inp = document.getElementById(f.id);
+        const err = document.getElementById(f.err);
+        if (!inp.value.trim()) {
+          inp.classList.add('error');
+          err.classList.add('show');
+          ok = false;
+        } else {
+          inp.classList.remove('error');
+          err.classList.remove('show');
+        }
+      });
+      const ville = document.getElementById('f-ville').value;
+      if (!ville) {
+        document.getElementById('err-ville').classList.add('show');
+        ok = false;
+      } else {
+        document.getElementById('err-ville').classList.remove('show');
+      }
+      if (!selectedPay) {
+        alert('Veuillez choisir un mode de paiement.');
+        ok = false;
+      }
+      return ok;
+    }
+
+    /* === PASSER LA COMMANDE === */
+    function placeOrder() {
+      if (!validate()) return;
+      const btn = document.getElementById('btn-order');
+      btn.disabled = true;
+      btn.textContent = 'Traitement en cours…';
+
+      /* Simulation envoi commande — à remplacer par fetch() vers le serveur */
+      setTimeout(() => {
+        const ref = 'FF-' + Date.now().toString().slice(-6);
+        const prenom = document.getElementById('f-prenom').value.trim();
+        document.getElementById('modal-prenom').textContent = prenom;
+        document.getElementById('modal-ref').textContent = ref;
+        document.getElementById('modal-confirm').classList.add('open');
+
+        /* Vider le panier après commande */
+        localStorage.removeItem('fina_cart');
+      }, 1800);
+    }
+
+    function goHome() {
+      window.location.href = 'index.html';
+    }
+
+    /* === DÉMARRAGE === */
+    init();
+  </script>
+
+</body>
+</html>

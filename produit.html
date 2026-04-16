@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produit — Fina Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold:#C9A84C; --gold-light:#E8D08A;
+      --gold-dim:rgba(201,168,76,0.12);
+      --gold-border:rgba(201,168,76,0.25);
+      --black:#0A0A0A; --black-soft:#141414;
+      --black-card:#1A1A1A;
+      --white:#F5F0E8; --white-dim:rgba(245,240,232,0.55);
+      --font-display:'Cormorant Garamond',serif;
+      --font-body:'Jost',sans-serif;
+      --tr:0.28s cubic-bezier(0.4,0,0.2,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--black);color:var(--white);font-family:var(--font-body);font-weight:300;line-height:1.7;}
+    a{color:inherit;text-decoration:none;}
+    button{cursor:pointer;font-family:var(--font-body);border:none;background:none;}
+    .container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px;}
+
+    /* HEADER */
+    header{position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--gold-border);}
+    nav{display:flex;align-items:center;justify-content:space-between;height:68px;}
+    .logo-main{font-family:var(--font-display);font-size:26px;font-style:italic;color:var(--gold);display:block;}
+    .logo-sub{font-size:8px;letter-spacing:5px;text-transform:uppercase;color:var(--white-dim);}
+    .nav-links{display:flex;gap:28px;list-style:none;}
+    .nav-links a{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--white-dim);transition:color var(--tr);}
+    .nav-links a:hover{color:var(--gold);}
+    .nav-actions{display:flex;align-items:center;gap:14px;}
+    .nav-icon-btn{position:relative;width:40px;height:40px;border:1px solid var(--gold-border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--white-dim);transition:all var(--tr);}
+    .nav-icon-btn:hover{border-color:var(--gold);color:var(--gold);}
+    .cart-count{position:absolute;top:-4px;right:-4px;background:var(--gold);color:var(--black);font-size:10px;font-weight:500;width:17px;height:17px;border-radius:50%;display:none;align-items:center;justify-content:center;}
+    .burger{display:none;flex-direction:column;gap:5px;padding:4px;}
+    .burger span{display:block;width:22px;height:1px;background:var(--gold);}
+
+    /* BREADCRUMB */
+    .breadcrumb{padding:20px 0;border-bottom:1px solid var(--gold-border);background:var(--black-soft);}
+    .breadcrumb-inner{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--white-dim);}
+    .breadcrumb a{color:var(--white-dim);transition:color var(--tr);}
+    .breadcrumb a:hover{color:var(--gold);}
+    .breadcrumb span{color:var(--gold-border);}
+    .breadcrumb-current{color:var(--white);}
+
+    /* PRODUIT LAYOUT */
+    .product-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding:56px 0 80px;align-items:start;}
+
+    /* GALERIE */
+    .gallery{}
+    .main-img{
+      width:100%;aspect-ratio:3/4;
+      background:var(--black-card);
+      border:1px solid var(--gold-border);
+      border-radius:6px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:140px;
+      margin-bottom:14px;
+      transition:border-color var(--tr);
+      position:relative;overflow:hidden;
+    }
+    .main-img:hover{border-color:var(--gold);}
+    .img-badge{
+      position:absolute;top:16px;left:16px;
+      font-size:10px;letter-spacing:2px;text-transform:uppercase;
+      padding:5px 12px;border-radius:2px;font-weight:500;
+    }
+    .badge-new{background:var(--gold);color:var(--black);}
+    .badge-sale{background:var(--black-card);border:1px solid var(--gold-border);color:var(--gold);}
+    .thumbs{display:flex;gap:10px;}
+    .thumb{
+      width:72px;height:72px;background:var(--black-card);
+      border:1px solid var(--gold-border);border-radius:4px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:32px;cursor:pointer;transition:all var(--tr);flex-shrink:0;
+    }
+    .thumb:hover,.thumb.active{border-color:var(--gold);}
+
+    /* INFOS PRODUIT */
+    .product-info{position:sticky;top:88px;}
+    .product-cat{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+    .product-cat::before{content:'';display:block;width:20px;height:1px;background:var(--gold);}
+    .product-title{font-family:var(--font-display);font-size:clamp(32px,4vw,48px);font-weight:400;line-height:1.1;color:var(--white);margin-bottom:16px;}
+    .product-rating{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+    .stars{color:var(--gold);font-size:14px;letter-spacing:2px;}
+    .rating-count{font-size:12px;color:var(--white-dim);}
+    .product-price-block{display:flex;align-items:baseline;gap:12px;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--gold-border);}
+    .price-main{font-family:var(--font-display);font-size:36px;color:var(--gold);}
+    .price-old{font-size:18px;color:#444;text-decoration:line-through;}
+    .price-badge{background:var(--gold-dim);border:1px solid var(--gold-border);color:var(--gold);font-size:11px;padding:3px 10px;border-radius:20px;letter-spacing:1px;}
+    .product-desc{font-size:14px;color:var(--white-dim);line-height:1.9;margin-bottom:28px;}
+
+    /* OPTIONS */
+    .option-block{margin-bottom:24px;}
+    .option-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--white-dim);margin-bottom:12px;display:flex;justify-content:space-between;}
+    .option-label span{color:var(--gold);}
+    .sizes{display:flex;gap:8px;flex-wrap:wrap;}
+    .size-btn{
+      min-width:46px;height:46px;padding:0 12px;
+      border:1px solid var(--gold-border);border-radius:3px;
+      font-size:13px;color:var(--white-dim);
+      transition:all var(--tr);display:flex;align-items:center;justify-content:center;
+    }
+    .size-btn:hover{border-color:var(--gold);color:var(--gold);}
+    .size-btn.active{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:500;}
+    .size-btn.unavail{opacity:0.3;cursor:not-allowed;position:relative;}
+    .size-btn.unavail::after{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:#555;transform:rotate(-20deg);}
+    .colors{display:flex;gap:10px;}
+    .color-btn{
+      width:34px;height:34px;border-radius:50%;
+      border:2px solid transparent;cursor:pointer;
+      transition:all var(--tr);position:relative;
+    }
+    .color-btn.active{border-color:var(--gold);}
+    .color-btn.active::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--gold);opacity:0.5;}
+    .color-label{font-size:11px;color:var(--white-dim);margin-top:8px;text-align:center;}
+
+    /* QUANTITÉ + PANIER */
+    .add-block{display:flex;gap:12px;margin-top:8px;margin-bottom:24px;}
+    .qty-control{display:flex;align-items:center;gap:0;border:1px solid var(--gold-border);border-radius:3px;overflow:hidden;}
+    .qty-btn{width:44px;height:52px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--gold);transition:all var(--tr);}
+    .qty-btn:hover{background:var(--gold-dim);}
+    .qty-val{width:44px;height:52px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--white);border-left:1px solid var(--gold-border);border-right:1px solid var(--gold-border);}
+    .btn-cart{flex:1;background:var(--gold);color:var(--black);padding:0 24px;height:52px;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:500;border-radius:3px;transition:all var(--tr);}
+    .btn-cart:hover{background:var(--gold-light);}
+    .btn-wish{width:52px;height:52px;border:1px solid var(--gold-border);border-radius:3px;font-size:20px;display:flex;align-items:center;justify-content:center;color:var(--white-dim);transition:all var(--tr);}
+    .btn-wish:hover{border-color:var(--gold);color:var(--gold);}
+    .btn-wish.wished{color:#E57373;border-color:#E57373;}
+
+    /* BOUTON COMMANDER DIRECT */
+    .btn-order-now{
+      width:100%;border:1px solid var(--gold);color:var(--gold);
+      padding:14px;font-size:11px;letter-spacing:3px;text-transform:uppercase;
+      font-weight:500;border-radius:3px;transition:all var(--tr);margin-bottom:20px;
+    }
+    .btn-order-now:hover{background:var(--gold);color:var(--black);}
+
+    /* AVANTAGES MINI */
+    .mini-avantages{display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--black-card);border:1px solid var(--gold-border);border-radius:4px;}
+    .mini-adv{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--white-dim);}
+    .mini-adv-icon{font-size:18px;width:28px;text-align:center;flex-shrink:0;}
+
+    /* ONGLETS DESCRIPTION */
+    .tabs-section{margin-top:80px;border-top:1px solid var(--gold-border);padding-top:48px;}
+    .tabs-nav{display:flex;gap:0;border-bottom:1px solid var(--gold-border);margin-bottom:32px;}
+    .tab-btn{
+      padding:14px 28px;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+      color:var(--white-dim);border-bottom:2px solid transparent;
+      margin-bottom:-1px;transition:all var(--tr);cursor:pointer;
+    }
+    .tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+    .tab-panel{display:none;}
+    .tab-panel.active{display:block;}
+    .tab-panel p{font-size:14px;color:var(--white-dim);line-height:1.9;margin-bottom:16px;}
+    .spec-table{width:100%;border-collapse:collapse;}
+    .spec-table tr{border-bottom:1px solid var(--gold-border);}
+    .spec-table td{padding:12px 0;font-size:13px;}
+    .spec-table td:first-child{color:var(--white-dim);width:40%;}
+    .spec-table td:last-child{color:var(--white);}
+    .review-item{padding:20px 0;border-bottom:1px solid var(--gold-border);}
+    .review-header{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+    .review-avatar{width:38px;height:38px;border-radius:50%;background:var(--gold-dim);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--gold);}
+    .review-name{font-size:14px;font-weight:500;color:var(--white);}
+    .review-date{font-size:11px;color:var(--white-dim);}
+    .review-stars{color:var(--gold);font-size:13px;}
+    .review-text{font-size:13px;color:var(--white-dim);line-height:1.7;}
+
+    /* PRODUITS SIMILAIRES */
+    .similar-section{padding:64px 0;border-top:1px solid var(--gold-border);}
+    .section-label{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+    .section-label::before{content:'';display:block;width:20px;height:1px;background:var(--gold);}
+    .section-title{font-family:var(--font-display);font-size:clamp(28px,3vw,40px);font-weight:400;color:var(--white);margin-bottom:32px;}
+    .similar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+    .sim-card{background:var(--black-card);border:1px solid var(--gold-border);border-radius:4px;overflow:hidden;cursor:pointer;transition:all var(--tr);}
+    .sim-card:hover{border-color:var(--gold);transform:translateY(-3px);}
+    .sim-img{width:100%;aspect-ratio:3/4;background:#111;display:flex;align-items:center;justify-content:center;font-size:52px;}
+    .sim-body{padding:12px 14px;}
+    .sim-name{font-family:var(--font-display);font-size:16px;color:var(--white);margin-bottom:4px;}
+    .sim-price{font-size:13px;color:var(--gold);}
+
+    /* PANIER SIDEBAR */
+    .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:200;opacity:0;pointer-events:none;transition:opacity var(--tr);}
+    .cart-overlay.open{opacity:1;pointer-events:all;}
+    .cart-sidebar{position:fixed;right:-420px;top:0;bottom:0;width:380px;background:var(--black-soft);border-left:1px solid var(--gold-border);z-index:300;transition:right var(--tr);display:flex;flex-direction:column;}
+    .cart-sidebar.open{right:0;}
+    .cart-header{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--gold-border);}
+    .cart-title{font-family:var(--font-display);font-size:22px;color:var(--gold);}
+    .cart-close{width:34px;height:34px;border:1px solid var(--gold-border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--white-dim);cursor:pointer;transition:all var(--tr);}
+    .cart-close:hover{border-color:var(--gold);color:var(--gold);}
+    .cart-items-list{flex:1;overflow-y:auto;padding:16px 24px;}
+    .cart-item{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(201,168,76,0.1);}
+    .cart-item-icon{width:54px;height:54px;background:#111;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+    .cart-item-info{flex:1;}
+    .cart-item-name{font-family:var(--font-display);font-size:15px;color:var(--white);}
+    .cart-item-price{font-size:12px;color:var(--gold);}
+    .cart-qty-ctrl{display:flex;align-items:center;gap:7px;}
+    .cqb{width:24px;height:24px;border:1px solid var(--gold-border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--gold);cursor:pointer;transition:all var(--tr);}
+    .cqb:hover{background:var(--gold);color:var(--black);}
+    .cqv{font-size:13px;color:var(--white);min-width:14px;text-align:center;}
+    .cart-empty-msg{text-align:center;padding:48px 0;color:#444;}
+    .cart-footer-panel{padding:20px 24px;border-top:1px solid var(--gold-border);}
+    .cart-total-row{display:flex;justify-content:space-between;margin-bottom:14px;}
+    .cart-total-lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--white-dim);}
+    .cart-total-amt{font-family:var(--font-display);font-size:22px;color:var(--gold);}
+    .btn-co{width:100%;background:var(--gold);color:var(--black);padding:15px;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:500;border-radius:2px;transition:background var(--tr);}
+    .btn-co:hover{background:var(--gold-light);}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--black-card);border:1px solid var(--gold);color:var(--white);padding:14px 24px;border-radius:4px;font-size:13px;z-index:500;transition:transform 0.4s ease;white-space:nowrap;}
+    .toast.show{transform:translateX(-50%) translateY(0);}
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .nav-links{display:none;}
+      .burger{display:flex;}
+      .product-layout{grid-template-columns:1fr;gap:32px;}
+      .product-info{position:static;}
+      .similar-grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media(max-width:560px){
+      .similar-grid{grid-template-columns:repeat(2,1fr);}
+      .cart-sidebar{width:100%;right:-100%;}
+      .add-block{flex-wrap:wrap;}
+      .btn-cart{flex:none;width:100%;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav class="container">
+    <a href="index.html">
+      <span class="logo-main">Fina</span>
+      <span class="logo-sub">Fashion</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="boutique.html">Boutique</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="toggleCart()" aria-label="Panier">
+        🛒<span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <div class="breadcrumb-inner">
+      <a href="index.html">Accueil</a>
+      <span>/</span>
+      <a href="boutique.html">Boutique</a>
+      <span>/</span>
+      <span class="breadcrumb-current" id="bc-name">Produit</span>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUIT -->
+<div class="container">
+  <div class="product-layout">
+
+    <!-- GALERIE -->
+    <div class="gallery">
+      <div class="main-img" id="main-img">
+        <span id="main-emoji" style="font-size:140px;">👗</span>
+        <span class="img-badge badge-new" id="prod-badge" style="display:none;"></span>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+
+    <!-- INFOS -->
+    <div class="product-info">
+      <div class="product-cat" id="prod-cat">Catégorie</div>
+      <h1 class="product-title" id="prod-name">Chargement…</h1>
+
+      <div class="product-rating">
+        <div class="stars">★★★★★</div>
+        <div class="rating-count">(24 avis)</div>
+        <div style="font-size:12px;color:#5DBF8A;margin-left:8px;">✓ En stock</div>
+      </div>
+
+      <div class="product-price-block">
+        <div class="price-main" id="prod-price">—</div>
+        <div class="price-old" id="prod-old" style="display:none;"></div>
+        <div class="price-badge" id="prod-discount" style="display:none;"></div>
+      </div>
+
+      <p class="product-desc" id="prod-desc">Chargement de la description…</p>
+
+      <!-- TAILLES -->
+      <div class="option-block" id="size-block" style="display:none;">
+        <div class="option-label">
+          Taille <span id="selected-size">— sélectionnez</span>
+        </div>
+        <div class="sizes" id="sizes-container"></div>
+      </div>
+
+      <!-- COULEURS -->
+      <div class="option-block">
+        <div class="option-label">
+          Couleur <span id="selected-color">Noir</span>
+        </div>
+        <div class="colors">
+          <div class="color-btn active" style="background:#111;border:1px solid #555;" onclick="selectColor(this,'Noir')" title="Noir"></div>
+          <div class="color-btn" style="background:var(--gold);" onclick="selectColor(this,'Or')" title="Or"></div>
+          <div class="color-btn" style="background:#8B2020;" onclick="selectColor(this,'Bordeaux')" title="Bordeaux"></div>
+          <div class="color-btn" style="background:#F5F0E8;border:1px solid #555;" onclick="selectColor(this,'Ivoire')" title="Ivoire"></div>
+        </div>
+      </div>
+
+      <!-- QUANTITÉ + PANIER -->
+      <div class="add-block">
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <div class="qty-val" id="qty-display">1</div>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+        <button class="btn-cart" onclick="addToCartFromPage()">Ajouter au panier</button>
+        <button class="btn-wish" id="wish-btn" onclick="toggleWish()" title="Favoris">♡</button>
+      </div>
+
+      <!-- COMMANDER DIRECT -->
+      <button class="btn-order-now" onclick="orderNow()">Commander maintenant →</button>
+
+      <!-- AVANTAGES -->
+      <div class="mini-avantages">
+        <div class="mini-adv"><span class="mini-adv-icon">🚚</span>Livraison partout au Sénégal</div>
+        <div class="mini-adv"><span class="mini-adv-icon">💳</span>Wave · Orange Money · Carte · Livraison</div>
+        <div class="mini-adv"><span class="mini-adv-icon">✨</span>Qualité garantie — Sélection Fina Fashion</div>
+        <div class="mini-adv"><span class="mini-adv-icon">↩️</span>Retours acceptés sous 7 jours</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONGLETS -->
+  <div class="tabs-section">
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab('desc',this)">Description</button>
+      <button class="tab-btn" onclick="switchTab('specs',this)">Caractéristiques</button>
+      <button class="tab-btn" onclick="switchTab('reviews',this)">Avis clients (24)</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-desc">
+      <p id="tab-desc-text">Chargement…</p>
+      <p>Chaque pièce Fina Fashion est sélectionnée avec le plus grand soin pour vous offrir le meilleur de la mode. Nos articles allient style, qualité et élégance pour toutes les occasions — du quotidien aux soirées les plus raffinées.</p>
+      <p>Livraison soignée, emballage premium. Faites-vous plaisir ou offrez un cadeau mémorable.</p>
+    </div>
+
+    <div class="tab-panel" id="tab-specs">
+      <table class="spec-table">
+        <tr><td>Marque</td><td>Fina Fashion</td></tr>
+        <tr><td>Catégorie</td><td id="spec-cat">—</td></tr>
+        <tr><td>Matière</td><td id="spec-mat">Premium sélectionné</td></tr>
+        <tr><td>Disponibilité</td><td style="color:#5DBF8A;">En stock</td></tr>
+        <tr><td>Livraison</td><td>Partout au Sénégal</td></tr>
+        <tr><td>Retours</td><td>7 jours après réception</td></tr>
+        <tr><td>Garantie</td><td>Satisfait ou échangé</td></tr>
+      </table>
+    </div>
+
+    <div class="tab-panel" id="tab-reviews">
+      <div class="review-item">
+        <div class="review-header">
+          <div class="review-avatar">AD</div>
+          <div>
+            <div class="review-name">Aminata D.</div>
+            <div class="review-date">Il y a 3 jours · Dakar</div>
+          </div>
+          <div class="review-stars" style="margin-left:auto;">★★★★★</div>
+        </div>
+        <div class="review-text">Magnifique article, exactement comme sur la photo. Livraison rapide à Dakar, emballage très soigné. Je recommande Fina Fashion à 100% !</div>
+      </div>
+      <div class="review-item">
+        <div class="review-header">
+          <div class="review-avatar">FK</div>
+          <div>
+            <div class="review-name">Fatou K.</div>
+            <div class="review-date">Il y a 1 semaine · Thiès</div>
+          </div>
+          <div class="review-stars" style="margin-left:auto;">★★★★★</div>
+        </div>
+        <div class="review-text">Qualité au rendez-vous, tissu de très bonne qualité. Le service client est réactif, ils m'ont répondu sur WhatsApp en quelques minutes.</div>
+      </div>
+      <div class="review-item">
+        <div class="review-header">
+          <div class="review-avatar">MS</div>
+          <div>
+            <div class="review-name">Marie S.</div>
+            <div class="review-date">Il y a 2 semaines · Saint-Louis</div>
+          </div>
+          <div class="review-stars" style="margin-left:auto;">★★★★☆</div>
+        </div>
+        <div class="review-text">Très contente de mon achat. La couleur est fidèle à la photo. Un petit bémol sur le délai de livraison à Saint-Louis (4 jours), mais la qualité vaut l'attente.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUITS SIMILAIRES -->
+<div class="similar-section">
+  <div class="container">
+    <div class="section-label">Vous aimerez aussi</div>
+    <h2 class="section-title">Articles similaires</h2>
+    <div class="similar-grid" id="similar-grid"></div>
+  </div>
+</div>
+
+<!-- PANIER SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <span class="cart-title">Mon panier</span>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items-list" id="cart-items-list"></div>
+  <div class="cart-footer-panel" id="cart-footer" style="display:none;">
+    <div class="cart-total-row">
+      <span class="cart-total-lbl">Total</span>
+      <span class="cart-total-amt" id="cart-total-amt">0 FCFA</span>
+    </div>
+    <button class="btn-co" onclick="window.location.href='commande.html'">Commander maintenant</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  /* === PRODUITS (même base que boutique.html) === */
+  const PRODUCTS = [
+    { id:1,  name:"Blazer Milano",        cat:"habillement", price:45000,  oldPrice:null,  badge:"new",  emoji:"🧥", desc:"Blazer taillé dans un tissu premium, coupe moderne et élégante. Idéal pour les réunions professionnelles ou les sorties raffinées.", mat:"Polyester premium, doublure satin", sizes:["XS","S","M","L","XL","XXL"] },
+    { id:2,  name:"Robe de Soirée Noire", cat:"habillement", price:58000,  oldPrice:75000, badge:"sale", emoji:"👗", desc:"Robe longue en satin, idéale pour les soirées de prestige. Coupe empire avec décolleté en V élégant.", mat:"Satin 100%, fermeture zip dos", sizes:["XS","S","M","L","XL"] },
+    { id:3,  name:"Chemise Lin Dorée",    cat:"habillement", price:28000,  oldPrice:null,  badge:"new",  emoji:"👔", desc:"Chemise légère en lin naturel, parfaite pour l'été sénégalais. Coupe loose tendance.", mat:"Lin naturel 100%", sizes:["S","M","L","XL","XXL"] },
+    { id:4,  name:"Manteau Camel",        cat:"habillement", price:82000,  oldPrice:null,  badge:"",     emoji:"🧥", desc:"Grand manteau en laine camel, coupe droite très élégante. Une pièce intemporelle.", mat:"Laine 80%, polyamide 20%", sizes:["S","M","L","XL"] },
+    { id:5,  name:"Ensemble Bogolan",     cat:"habillement", price:35000,  oldPrice:42000, badge:"sale", emoji:"👘", desc:"Ensemble pantalon + veste en tissu bogolan de qualité, motifs africains authentiques.", mat:"Coton bogolan artisanal", sizes:["S","M","L","XL","XXL"] },
+    { id:6,  name:"Robe Wax Élégance",   cat:"habillement", price:32000,  oldPrice:null,  badge:"new",  emoji:"👗", desc:"Robe en wax africain à motifs raffinés, coupe moderne avec ceinture assortie.", mat:"Wax coton 100%", sizes:["XS","S","M","L","XL"] },
+    { id:7,  name:"Sac Cuir Premium",    cat:"sac",         price:65000,  oldPrice:null,  badge:"new",  emoji:"👜", desc:"Sac à main en cuir véritable, finitions dorées signées Fina Fashion. Anse réglable.", mat:"Cuir véritable, quincaillerie dorée", sizes:[] },
+    { id:8,  name:"Pochette Dorée",      cat:"sac",         price:32000,  oldPrice:42000, badge:"sale", emoji:"👛", desc:"Pochette de soirée en satin avec chaîne dorée amovible. Fermeture magnétique.", mat:"Satin, chaîne métal doré", sizes:[] },
+    { id:9,  name:"Tote Bag Luxe",       cat:"sac",         price:28000,  oldPrice:null,  badge:"",     emoji:"🛍", desc:"Grand tote bag en toile premium, idéal au quotidien. Poche intérieure zippée.", mat:"Toile canvas premium", sizes:[] },
+    { id:10, name:"Sac Croco Noir",      cat:"sac",         price:95000,  oldPrice:null,  badge:"new",  emoji:"💼", desc:"Sac effet croco en cuir synthétique haut de gamme, look luxe absolu. Deux anses.", mat:"Cuir synthétique croco, doublure tissu", sizes:[] },
+    { id:11, name:"Mini Sac Velours",    cat:"sac",         price:24000,  oldPrice:30000, badge:"sale", emoji:"👜", desc:"Petit sac en velours bordeaux avec ornements dorés. Fermeture tirette.", mat:"Velours, ornements métal doré", sizes:[] },
+    { id:12, name:"Escarpins Nude",      cat:"chaussure",   price:38000,  oldPrice:null,  badge:"new",  emoji:"👠", desc:"Escarpins à talon aiguille 9cm, coloris nude élégant. Bout fermé pointu.", mat:"Cuir synthétique, talon 9cm", sizes:["36","37","38","39","40","41"] },
+    { id:13, name:"Sneakers Luxe Blanc", cat:"chaussure",   price:42000,  oldPrice:55000, badge:"sale", emoji:"👟", desc:"Sneakers premium en cuir blanc, semelle épaisse. Style streetwear chic.", mat:"Cuir véritable, semelle gomme", sizes:["36","37","38","39","40","41","42"] },
+    { id:14, name:"Bottes Chelsea Noir", cat:"chaussure",   price:68000,  oldPrice:null,  badge:"",     emoji:"👢", desc:"Bottes Chelsea en cuir véritable, doublure en daim. Talon bloc 5cm.", mat:"Cuir véritable, doublure daim", sizes:["36","37","38","39","40","41"] },
+    { id:15, name:"Mules Dorées",        cat:"chaussure",   price:34000,  oldPrice:null,  badge:"new",  emoji:"🥿", desc:"Mules à talon carré avec bride dorée, très tendance. Confort optimal.", mat:"Daim synthétique, bride métal doré", sizes:["36","37","38","39","40","41"] },
+    { id:16, name:"Sandales Tressées",   cat:"chaussure",   price:22000,  oldPrice:28000, badge:"sale", emoji:"👡", desc:"Sandales plates tressées en cuir, confortables et stylées. Semelle matelassée.", mat:"Cuir tressé naturel", sizes:["36","37","38","39","40","41"] },
+    { id:17, name:"Lunettes Soleil Gold",cat:"accessoire",  price:18000,  oldPrice:null,  badge:"new",  emoji:"🕶", desc:"Montures oversize plaquées or, verres teintés UV400. Protection solaire complète.", mat:"Métal plaqué or, verres UV400", sizes:[] },
+    { id:18, name:"Foulard en Soie",     cat:"accessoire",  price:22000,  oldPrice:28000, badge:"sale", emoji:"🧣", desc:"Foulard 100% soie, imprimé floral, 90x90cm. Se noue de mille façons.", mat:"Soie naturelle 100%, 90x90cm", sizes:[] },
+    { id:19, name:"Ceinture Cuir",       cat:"accessoire",  price:16000,  oldPrice:null,  badge:"",     emoji:"🎀", desc:"Ceinture fine en cuir avec boucle dorée, largeur 2cm. S'adapte à toutes les tailles.", mat:"Cuir véritable, boucle métal doré", sizes:["S/M","M/L","L/XL"] },
+    { id:20, name:"Chapeau Élégant",     cat:"accessoire",  price:14000,  oldPrice:18000, badge:"sale", emoji:"👒", desc:"Chapeau cloche en paille fine, ruban doré. Protège du soleil avec style.", mat:"Paille naturelle, ruban satin", sizes:["S","M","L"] },
+    { id:21, name:"Collier Doré",        cat:"accessoire",  price:12000,  oldPrice:null,  badge:"new",  emoji:"📿", desc:"Collier ras-de-cou en plaqué or 18 carats. Longueur 40cm, fermoir mousqueton.", mat:"Métal plaqué or 18 carats", sizes:[] },
+    { id:22, name:"Bracelet Manchette",  cat:"accessoire",  price:9500,   oldPrice:null,  badge:"",     emoji:"⌚", desc:"Manchette en métal doré ajustable, finition brillante. Gravé Fina Fashion.", mat:"Métal doré, gravure Fina Fashion", sizes:[] },
+  ];
+
+  /* === ÉTAT === */
+  let cart = JSON.parse(localStorage.getItem('fina_cart') || '{}');
+  let qty  = 1;
+  let selectedSize  = '';
+  let wished = false;
+  let cartOpen = false;
+  let currentProduct = null;
+
+  /* === CHARGEMENT PRODUIT === */
+  function loadProduct() {
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get('id')) || 1;
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    currentProduct = p;
+
+    document.title = p.name + ' — Fina Fashion';
+    document.getElementById('bc-name').textContent = p.name;
+    document.getElementById('prod-cat').innerHTML = '&#x2014; ' + p.cat.charAt(0).toUpperCase() + p.cat.slice(1);
+    document.getElementById('prod-name').textContent = p.name;
+    document.getElementById('prod-desc').textContent = p.desc;
+    document.getElementById('tab-desc-text').textContent = p.desc;
+    document.getElementById('spec-cat').textContent = p.cat.charAt(0).toUpperCase() + p.cat.slice(1);
+    document.getElementById('spec-mat').textContent = p.mat || 'Premium sélectionné';
+    document.getElementById('main-emoji').textContent = p.emoji;
+    document.getElementById('prod-price').textContent = fmt(p.price);
+
+    if (p.oldPrice) {
+      const disc = Math.round((1 - p.price/p.oldPrice)*100);
+      document.getElementById('prod-old').textContent = fmt(p.oldPrice);
+      document.getElementById('prod-old').style.display = 'block';
+      document.getElementById('prod-discount').textContent = '-' + disc + '%';
+      document.getElementById('prod-discount').style.display = 'inline-block';
+    }
+    if (p.badge) {
+      const b = document.getElementById('prod-badge');
+      b.textContent = p.badge === 'new' ? 'Nouveau' : 'Promo';
+      b.className = 'img-badge badge-' + p.badge;
+      b.style.display = 'inline-block';
+    }
+
+    buildThumbs(p);
+    buildSizes(p);
+    buildSimilar(p);
+    updateCartBadge();
+  }
+
+  function buildThumbs(p) {
+    const views = [p.emoji, p.emoji, p.emoji, p.emoji];
+    document.getElementById('thumbs').innerHTML = views.map((e,i) =>
+      `<div class="thumb ${i===0?'active':''}" onclick="selectThumb(this,'${e}')">${e}</div>`
+    ).join('');
+  }
+
+  function selectThumb(el, emoji) {
+    document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('main-emoji').textContent = emoji;
+  }
+
+  function buildSizes(p) {
+    if (!p.sizes || p.sizes.length === 0) return;
+    document.getElementById('size-block').style.display = 'block';
+    const unavail = [p.sizes[0]];
+    document.getElementById('sizes-container').innerHTML = p.sizes.map(s =>
+      `<button class="size-btn ${unavail.includes(s)?'unavail':''}" onclick="selectSize(this,'${s}')">${s}</button>`
+    ).join('');
+  }
+
+  function buildSimilar(p) {
+    const similar = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id).slice(0,4);
+    document.getElementById('similar-grid').innerHTML = similar.map(s =>
+      `<div class="sim-card" onclick="window.location.href='produit.html?id=${s.id}'">
+        <div class="sim-img">${s.emoji}</div>
+        <div class="sim-body">
+          <div class="sim-name">${s.name}</div>
+          <div class="sim-price">${fmt(s.price)}</div>
+        </div>
+      </div>`
+    ).join('');
+  }
+
+  /* === INTERACTIONS === */
+  function selectSize(el, size) {
+    if (el.classList.contains('unavail')) return;
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    selectedSize = size;
+    document.getElementById('selected-size').textContent = size;
+  }
+
+  function selectColor(el, name) {
+    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('selected-color').textContent = name;
+  }
+
+  function changeQty(d) {
+    qty = Math.max(1, Math.min(10, qty + d));
+    document.getElementById('qty-display').textContent = qty;
+  }
+
+  function toggleWish() {
+    wished = !wished;
+    const btn = document.getElementById('wish-btn');
+    btn.textContent = wished ? '♥' : '♡';
+    btn.classList.toggle('wished', wished);
+    showToast(wished ? '❤️ Ajouté aux favoris' : '♡ Retiré des favoris');
+  }
+
+  /* === PANIER === */
+  function addToCartFromPage() {
+    if (!currentProduct) return;
+    if (currentProduct.sizes && currentProduct.sizes.length > 0 && !selectedSize) {
+      showToast('⚠️ Veuillez sélectionner une taille');
+      return;
+    }
+    for (let i = 0; i < qty; i++) {
+      cart[currentProduct.id] = (cart[currentProduct.id] || 0) + 1;
+    }
+    localStorage.setItem('fina_cart', JSON.stringify(cart));
+    updateCartBadge();
+    renderCartSidebar();
+    showToast('🛒 ' + currentProduct.name + ' ajouté au panier');
+    if (!cartOpen) toggleCart();
+  }
+
+  function orderNow() {
+    if (!currentProduct) return;
+    addToCartFromPage();
+    setTimeout(() => window.location.href = 'commande.html', 600);
+  }
+
+  function removeFromCart(id) {
+    if (cart[id] > 1) cart[id]--;
+    else delete cart[id];
+    localStorage.setItem('fina_cart', JSON.stringify(cart));
+    updateCartBadge();
+    renderCartSidebar();
+  }
+
+  function addOne(id) {
+    cart[id] = (cart[id] || 0) + 1;
+    localStorage.setItem('fina_cart', JSON.stringify(cart));
+    updateCartBadge();
+    renderCartSidebar();
+  }
+
+  function updateCartBadge() {
+    const total = Object.values(cart).reduce((a,b)=>a+b,0);
+    const b = document.getElementById('cart-count');
+    b.textContent = total;
+    b.style.display = total > 0 ? 'flex' : 'none';
+  }
+
+  function renderCartSidebar() {
+    const list   = document.getElementById('cart-items-list');
+    const footer = document.getElementById('cart-footer');
+    const keys   = Object.keys(cart);
+    if (!keys.length) {
+      list.innerHTML = '<div class="cart-empty-msg"><span style="font-size:40px;display:block;margin-bottom:12px;">🛒</span><p style="font-size:13px;letter-spacing:1px;">Votre panier est vide</p></div>';
+      footer.style.display = 'none';
+      return;
+    }
+    footer.style.display = 'block';
+    let total = 0;
+    list.innerHTML = keys.map(id => {
+      const p = PRODUCTS.find(x => x.id == id);
+      if (!p) return '';
+      const sub = p.price * cart[id];
+      total += sub;
+      return `<div class="cart-item">
+        <div class="cart-item-icon">${p.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${p.name}</div>
+          <div class="cart-item-price">${fmt(p.price)}</div>
+        </div>
+        <div class="cart-qty-ctrl">
+          <button class="cqb" onclick="removeFromCart(${id})">−</button>
+          <span class="cqv">${cart[id]}</span>
+          <button class="cqb" onclick="addOne(${id})">+</button>
+        </div>
+      </div>`;
+    }).join('');
+    document.getElementById('cart-total-amt').textContent = fmt(total);
+  }
+
+  function toggleCart() {
+    cartOpen = !cartOpen;
+    document.getElementById('cart-overlay').classList.toggle('open', cartOpen);
+    document.getElementById('cart-sidebar').classList.toggle('open', cartOpen);
+    if (cartOpen) renderCartSidebar();
+  }
+
+  /* === ONGLETS === */
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  /* === FORMAT PRIX === */
+  function fmt(p) { return p.toLocaleString('fr-FR') + ' FCFA'; }
+
+  /* === TOAST === */
+  let toastT;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  /* === INIT === */
+  loadProduct();
+</script>
+</body>
+</html>
